@@ -2,6 +2,9 @@
 
 Stare verzije (1 do 16) nisu sačuvane kao posebni commitovi; ovo je pregled onoga što je ušlo u aplikaciju do sada.
 
+## Verzija 27
+- Incline Dumbbell Bench Press ima nivoe (1RM po bučici): Beginner 16, Novice 24, Intermediate 33, Advanced 44, Elite 56 kg
+
 ## Verzija 26
 - Predlozi pri dodavanju vežbe (trening, novi šablon, izmena šablona): posle 2 slova nudi do 3 postojeće vežbe; prvo one koje počinju unetim slovima, pa one koje ih sadrže, abecedno; vežbe koje su već dodate se ne nude
 - U treningu jedan dodir na predlog dodaje vežbu sa serijama iz poslednjeg treninga (ako ga nema, iz šablona); u šablonu predlog popunjava kilažu i ponavljanja iz najlakše serije poslednjeg treninga

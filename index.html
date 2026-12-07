@@ -289,7 +289,8 @@ const REF={
   'arnold press':[8,14,21,30,40],'incline bench press':[38,55,76,101,127],'pec deck':[32,51,75,104,136],
   'dumbbell curl':[6,11,19,27,37],'cable row':[37,54,75,99,126],'abductor machine':[30,52,82,117,157],
   'dumbbell shrugs':[13,23,37,55,75],'reverse fly':[3,7,15,25,37],'upright row':[6,12,21,33,46],
-  'lat pulldown u':[43,59,79,101,124],'farmers walk':[8,18,33,52,74]
+  'lat pulldown u':[43,59,79,101,124],'farmers walk':[8,18,33,52,74],
+  'incline dumbbell bench press':[16,24,33,44,56]
 };
 const REF_MAP={
   'ravan smith':'bench press','chest press':'chest press','shoulder press':'shoulder press',
@@ -298,7 +299,7 @@ const REF_MAP={
   'arnold press':'arnold press','incline bench press / smith':'incline bench press','pec deck':'pec deck',
   'dumbbell curl':'dumbbell curl','cable row š':'cable row','cable row u':'cable row',
   'abductor machine s/š':'abductor machine','dumbbell shrugs':'dumbbell shrugs','reverse fly':'reverse fly',
-  'upright row':'upright row','farmer walk':'farmers walk'
+  'upright row':'upright row','farmer walk':'farmers walk','incline dumbbell bench press':'incline dumbbell bench press'
 };
 const REF_K=Object.fromEntries(Object.entries(REF_MAP).map(([k,v])=>[key(k),v]));
 const isBw=name=>key(name)==='dips';
