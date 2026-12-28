@@ -2,6 +2,13 @@
 
 Stare verzije (1 do 16) nisu sačuvane kao posebni commitovi; ovo je pregled onoga što je ušlo u aplikaciju do sada.
 
+## Verzija 31
+- Novi izgled u stilu `/graph`: indigo umesto zelene, svetla indigo pozadina, bele kartice sa blagom senkom, font Inter
+- Tamna tema koristi iste boje kao `/graph`; tema i dalje prati podešavanje telefona
+- Obojene tačke uz šablone i vežbe, „Ova nedelja“ u dve pločice, istaknut današnji šablon, obojena površina ispod linije u Napretku
+- Font se učitava sa sopstvenog servera, ne sa Google Fonts
+- Ikonica u tabu browsera je indigo umesto zelene (i na `/graph`)
+
 ## Verzija 30
 - Grafikon `/graph`: „Dips telesna kg“ i „Max asistencija kg“ su spojeni u jedno polje „Telesna težina (kg)“ (podrazumevano 91), koje važi za Dips i Assisted Pull Up
 
