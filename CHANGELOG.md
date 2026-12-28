@@ -2,6 +2,10 @@
 
 Stare verzije (1 do 16) nisu sačuvane kao posebni commitovi; ovo je pregled onoga što je ušlo u aplikaciju do sada.
 
+## Verzija 29
+- Grafikon `/graph` se otvara sa vežbama poslednjeg treninga i prikazom „% rasta od 1. izvođenja“
+- Telesna težina za Dips i maksimalna asistencija za Assisted Pull Up su podrazumevano 91 kg
+
 ## Verzija 28
 - Nova stranica `/graph`: uporedni grafikon napretka svih vežbi (bodovi, % rasta, apsolutno); otvara se dugmetom „Uporedni grafikon svih vežbi“ u tabu Napredak
 - Grafikon sam učitava treninge iz baze pri otvaranju i osvežava se na 60 s, bez ručnog učitavanja fajla; izabrane vežbe i podešavanja ostaju posle osvežavanja
