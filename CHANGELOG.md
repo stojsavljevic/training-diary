@@ -2,6 +2,10 @@
 
 Stare verzije (1 do 16) nisu sačuvane kao posebni commitovi; ovo je pregled onoga što je ušlo u aplikaciju do sada.
 
+## Verzija 28
+- Nova stranica `/graph`: uporedni grafikon napretka svih vežbi (bodovi, % rasta, apsolutno); otvara se dugmetom „Uporedni grafikon svih vežbi“ u tabu Napredak
+- Grafikon sam učitava treninge iz baze pri otvaranju i osvežava se na 60 s, bez ručnog učitavanja fajla; izabrane vežbe i podešavanja ostaju posle osvežavanja
+
 ## Verzija 27
 - Incline Dumbbell Bench Press ima nivoe (1RM po bučici): Beginner 16, Novice 24, Intermediate 33, Advanced 44, Elite 56 kg
 

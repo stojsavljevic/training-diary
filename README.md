@@ -10,6 +10,7 @@ A gym training log for the phone: a single-page app (`index.html`, UI in Serbian
 - Rest timer (default 90 s): warning in the last 10 s, counts below zero in red
 - Stopwatch with laps
 - History, progress charts per exercise (weight, estimated 1RM, volume, reps)
+- Comparison chart of all exercises at `/graph` (points, % growth, absolute), read live from the database
 - Strength levels (Beginner to Elite) from estimated 1RM against reference tables for a 50-year-old man; Dips use estimated max reps
 - JSON export/import (History → Podaci) for an occasional backup
 
@@ -18,10 +19,11 @@ A gym training log for the phone: a single-page app (`index.html`, UI in Serbian
 | Part | Where |
 |---|---|
 | Page (HTML, CSS, JS in one file) | `index.html` |
+| Comparison chart page and its libraries | `graph/index.html`, `graph/vendor/` |
 | Worker: serves the page and the API | `src/worker.js` |
 | Cloudflare config (bindings, domain, Access values, previews) | `wrangler.jsonc` |
 | Security headers (CSP etc.) | `_headers` |
-| Files published as static assets | only `index.html` and `_headers` (`.assetsignore`) |
+| Files published as static assets | only `index.html`, `_headers`, `graph/index.html` and `graph/vendor/` (`.assetsignore`) |
 
 API (all routes require Cloudflare Access):
 
@@ -59,6 +61,12 @@ npx wrangler dev --local --var DEV_USER:you@example.com
 ```
 
 Runs the Worker with a local D1 database. `DEV_USER` skips the Access check and must never be set in production.
+
+The chart page loads Chart.js, Tailwind CSS and the Inter font from `graph/vendor/`, not from a CDN. The files are committed, so deployment has no build step. After changing Tailwind classes in `graph/index.html` or a library version in `package.json`, regenerate them and commit the result:
+
+```bash
+npm run vendor
+```
 
 Inspect production data (requires `npx wrangler login`):
 

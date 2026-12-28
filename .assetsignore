@@ -1,3 +1,7 @@
 *
-!index.html
-!_headers
+!/index.html
+!/_headers
+!/graph/
+!/graph/index.html
+!/graph/vendor/
+!/graph/vendor/*

@@ -65,6 +65,7 @@ p{margin:0}
 .btn.ghost{background:transparent}
 .btn.sm{min-height:38px;padding:0 13px;font-size:14px}
 .btn.wide{width:100%}
+.linkbtn{display:flex;align-items:center;justify-content:center;text-decoration:none}
 .icon{width:38px;height:38px;border-radius:var(--rs);border:1px solid var(--line);background:transparent;color:var(--muted);font:500 22px/1 var(--f-body);cursor:pointer;flex:none}
 :is(.btn,.icon,.chip,.chk,.tab,.hhead,input,select):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
@@ -834,7 +835,8 @@ function viewProg(){
   let h=`<h2>Napredak</h2><section class="card"><label class="label" for="progSel">Vežba</label><select id="progSel">${names.map(n=>`<option value="${esc(n.name)}"${key(n.name)===key(state.progEx)?' selected':''}>${esc(n.name)} (${n.n})</option>`).join('')}</select>
   ${bwEx?'':`<div class="chips">${Object.keys(M).map(k=>`<button class="chip" data-do="metric" data-m="${k}" aria-pressed="${k===metric}">${M[k][0]}</button>`).join('')}</div>`}
   ${pts.length?chart(pts,metric==='reps'||bwEx):'<p class="muted">Nema podataka za ovu meru.</p>'}
-  <div class="muted" style="font-size:13px">${bwEx?'Procenjeni maksimum ponavljanja, po treningu':`${M[metric][0]} po treningu, u ${M[metric][2]}`}${pts.length===1?'. Za liniju su potrebna bar dva treninga.':'.'}</div></section>`;
+  <div class="muted" style="font-size:13px">${bwEx?'Procenjeni maksimum ponavljanja, po treningu':`${M[metric][0]} po treningu, u ${M[metric][2]}`}${pts.length===1?'. Za liniju su potrebna bar dva treninga.':'.'}</div></section>
+  <a class="btn linkbtn" href="/graph">Uporedni grafikon svih vežbi</a>`;
   h+=levelCard(state.progEx,Math.max(0,...ses.map(x=>x.e1)));
   let bestW=null,bestE=null;
   ses.forEach(s=>s.sets.forEach(x=>{
