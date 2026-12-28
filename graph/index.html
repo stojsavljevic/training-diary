@@ -43,17 +43,17 @@
           Napredak po vežbi kroz vreme (0 treninga · 0 vežbi)
         </h1>
         <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
-          Svaka vežba ima svoju zasebnu liniju. Podrazumevano svaka vežba kreće od <strong class="text-emerald-300 font-semibold">0,0 bod</strong> na svom prvom izvođenju, a možete prebaciti i na <strong class="text-indigo-300 font-semibold">% rasta od 1. izvođenja</strong> ili <strong class="text-slate-200 font-semibold">Apsolutne bodove</strong>.
+          Svaka vežba ima svoju zasebnu liniju. Podrazumevano su prikazane vežbe poslednjeg treninga kao <strong class="text-emerald-300 font-semibold">% rasta od 1. izvođenja</strong>, a možete prebaciti i na <strong class="text-indigo-300 font-semibold">bodove od 0</strong> ili <strong class="text-slate-200 font-semibold">Apsolutne bodove</strong>.
         </p>
       </div>
 
       <!-- Prekidači režima prikaza, skale i reset -->
       <div class="flex flex-wrap items-center gap-2.5">
         <div class="inline-flex flex-wrap rounded-xl bg-slate-900 p-1 border border-borderSubtle gap-0.5" role="group" aria-label="Režim prikaza">
-          <button id="btnModeRelative" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-emerald-600 text-white shadow-sm">
+          <button id="btnModeRelative" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-300 hover:text-white">
             Od 0 bod (napredak)
           </button>
-          <button id="btnModePercent" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-300 hover:text-white">
+          <button id="btnModePercent" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-emerald-600 text-white shadow-sm">
             % rasta od 1. izvođenja
           </button>
           <button id="btnModeAbsolute" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-300 hover:text-white">
@@ -84,7 +84,7 @@
           <div>
             <h2 class="text-sm sm:text-base font-semibold text-white">Višelinijski grafikon napretka</h2>
             <p id="chartSubtitle" class="text-xs text-slate-400">
-              Svaka linija kreće od 0,0 bodova na svom prvom izvođenju. Pređite mišem ili dodirnite tačku za detalje.
+              Svaka linija kreće sa 0,0% na svom prvom izvođenju.
             </p>
           </div>
           <span id="activeSeriesCountBadge" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
@@ -177,13 +177,13 @@
             <div class="grid grid-cols-2 gap-2.5">
               <div class="bg-cardAlt/80 border border-slate-800/80 rounded-xl p-3">
                 <label for="paramBodyWeight" class="block text-[11px] text-slate-300 font-medium mb-1">Dips telesna kg</label>
-                <input id="paramBodyWeight" type="number" min="30" max="180" step="1" value="75" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-indigo-500" />
+                <input id="paramBodyWeight" type="number" min="30" max="180" step="1" value="91" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-indigo-500" />
                 <span class="text-[10px] text-slate-500 mt-1 block">Za 0 kg u logu</span>
               </div>
 
               <div class="bg-cardAlt/80 border border-slate-800/80 rounded-xl p-3">
                 <label for="paramAssistCap" class="block text-[11px] text-slate-300 font-medium mb-1">Max asistencija kg</label>
-                <input id="paramAssistCap" type="number" min="60" max="150" step="1" value="70" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-indigo-500" />
+                <input id="paramAssistCap" type="number" min="60" max="150" step="1" value="91" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-indigo-500" />
                 <span class="text-[10px] text-slate-500 mt-1 block">Efektivno = cap − kg</span>
               </div>
             </div>
@@ -242,8 +242,8 @@
     const DEFAULT_PARAMS = {
       alpha: 2.5,
       beta: 0.3,
-      bodyWeight: 75,
-      assistCap: 70
+      bodyWeight: 91,
+      assistCap: 91
     };
 
     let SESSIONS = [];
@@ -257,9 +257,9 @@
       visibleExercises: new Set(),
       focusedExercise: "",
       isFocusPinned: false,
-      activeFilter: "main", // "main" | "last3" | "session" | "all" | "custom" | "none"
+      activeFilter: "session", // "main" | "last3" | "session" | "all" | "custom" | "none"
       selectedSessionIds: new Set(),
-      valueMode: "relative", // "relative" | "percent" | "absolute"
+      valueMode: "percent", // "relative" | "percent" | "absolute"
       scaleType: "linear",   // "linear" | "logarithmic"
       searchQuery: "",
       sourceLabel: "Učitavanje…"
@@ -364,7 +364,7 @@
 
     /* Osvežavanje u pozadini zadržava izabrani filter, vežbe, režim i parametre */
     function applyWorkouts(workouts) {
-      const first = SESSIONS.length === 0;
+      const prevLatestId = RECENT_SESSIONS[0]?.id;
       SESSIONS = parseSortedSessions(workouts);
       RECENT_SESSIONS = SESSIONS.slice(-RECENT_WORKOUTS_COUNT).reverse();
       EXERCISE_CATALOG = buildExerciseCatalog(SESSIONS);
@@ -376,11 +376,13 @@
       const byKey = new Map(EXERCISE_CATALOG.map((e) => [exerciseKey(e.name), e.name]));
       const current = (name) => byKey.get(exerciseKey(name));
       const recentIds = new Set(RECENT_SESSIONS.map((s) => s.id));
-      if (first) state.activeFilter = "main";
+      const latestId = RECENT_SESSIONS[0]?.id;
+      const wasLatest = state.selectedSessionIds.size === 1 && state.selectedSessionIds.has(prevLatestId);
 
       if (state.activeFilter === "session") {
         state.selectedSessionIds = new Set([...state.selectedSessionIds].filter((id) => recentIds.has(id)));
-        if (state.selectedSessionIds.size === 0) state.activeFilter = "main"; // izabrani trening više nije među poslednja 3
+        // podrazumevano poslednji trening; ako je on bio izabran, izbor prelazi na novi poslednji
+        if (latestId && (wasLatest || state.selectedSessionIds.size === 0)) state.selectedSessionIds = new Set([latestId]);
       }
       if (state.activeFilter === "last3") state.selectedSessionIds = recentIds;
 
@@ -391,7 +393,8 @@
       } else state.visibleExercises = new Set([...state.visibleExercises].map(current).filter(Boolean));
 
       const focused = current(state.focusedExercise);
-      state.focusedExercise = focused || MAIN_EXERCISES[0] || "";
+      const keepFocus = focused && (state.isFocusPinned || state.visibleExercises.size === 0 || state.visibleExercises.has(focused));
+      state.focusedExercise = keepFocus ? focused : Array.from(state.visibleExercises)[0] || MAIN_EXERCISES[0] || "";
       if (!focused) state.isFocusPinned = false;
       refreshAll();
     }
@@ -486,7 +489,7 @@
         return Math.max(1, params.assistCap - Number(rawKg || 0));
       }
       if (lower === "dips" && (!rawKg || Number(rawKg) === 0)) {
-        return Math.max(1, Number(params.bodyWeight || 75));
+        return Math.max(1, Number(params.bodyWeight || DEFAULT_PARAMS.bodyWeight));
       }
       return Math.max(0.1, Number(rawKg || 0.1));
     }
