@@ -144,7 +144,7 @@
         <div class="bg-card border border-borderSubtle rounded-2xl p-4 sm:p-5 shadow-lg space-y-3.5">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-semibold text-white">Parametri formule bodovanja</h3>
-            <span class="text-[11px] text-slate-400 font-mono">α · β · BW · Assist</span>
+            <span class="text-[11px] text-slate-400 font-mono">α · β · kg</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-3">
@@ -174,18 +174,10 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-2.5">
-              <div class="bg-cardAlt/80 border border-slate-800/80 rounded-xl p-3">
-                <label for="paramBodyWeight" class="block text-[11px] text-slate-300 font-medium mb-1">Dips telesna kg</label>
-                <input id="paramBodyWeight" type="number" min="30" max="180" step="1" value="91" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-indigo-500" />
-                <span class="text-[10px] text-slate-500 mt-1 block">Za 0 kg u logu</span>
-              </div>
-
-              <div class="bg-cardAlt/80 border border-slate-800/80 rounded-xl p-3">
-                <label for="paramAssistCap" class="block text-[11px] text-slate-300 font-medium mb-1">Max asistencija kg</label>
-                <input id="paramAssistCap" type="number" min="60" max="150" step="1" value="91" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-indigo-500" />
-                <span class="text-[10px] text-slate-500 mt-1 block">Efektivno = cap − kg</span>
-              </div>
+            <div class="bg-cardAlt/80 border border-slate-800/80 rounded-xl p-3">
+              <label for="paramBodyWeight" class="block text-xs text-slate-300 font-medium mb-1.5">Telesna težina (kg)</label>
+              <input id="paramBodyWeight" type="number" min="30" max="180" step="1" value="91" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-indigo-500" />
+              <span class="text-[10px] text-slate-500 mt-1 block">Dips: kad je upisano 0 kg · Assisted Pull Up: telesna težina − asistencija</span>
             </div>
           </div>
         </div>
@@ -242,8 +234,7 @@
     const DEFAULT_PARAMS = {
       alpha: 2.5,
       beta: 0.3,
-      bodyWeight: 91,
-      assistCap: 91
+      bodyWeight: 91
     };
 
     let SESSIONS = [];
@@ -486,7 +477,7 @@
     function getEffectiveWeight(exerciseName, rawKg, params) {
       const lower = String(exerciseName || "").trim().toLowerCase();
       if (lower.startsWith("assisted pull up")) {
-        return Math.max(1, params.assistCap - Number(rawKg || 0));
+        return Math.max(1, params.bodyWeight - Number(rawKg || 0));
       }
       if (lower === "dips" && (!rawKg || Number(rawKg) === 0)) {
         return Math.max(1, Number(params.bodyWeight || DEFAULT_PARAMS.bodyWeight));
@@ -1284,7 +1275,6 @@
       const alphaInput = document.getElementById("paramAlpha");
       const betaInput = document.getElementById("paramBeta");
       const bwInput = document.getElementById("paramBodyWeight");
-      const assistInput = document.getElementById("paramAssistCap");
 
       alphaInput.addEventListener("input", (e) => {
         state.params.alpha = parseFloat(e.target.value) || DEFAULT_PARAMS.alpha;
@@ -1301,17 +1291,11 @@
         state.params.bodyWeight = Number.isFinite(val) && val > 0 ? val : DEFAULT_PARAMS.bodyWeight;
         refreshAll();
       });
-      assistInput.addEventListener("input", (e) => {
-        const val = parseFloat(e.target.value);
-        state.params.assistCap = Number.isFinite(val) && val > 0 ? val : DEFAULT_PARAMS.assistCap;
-        refreshAll();
-      });
       document.getElementById("btnResetParams").addEventListener("click", () => {
         state.params = { ...DEFAULT_PARAMS };
         alphaInput.value = DEFAULT_PARAMS.alpha.toFixed(2);
         betaInput.value = DEFAULT_PARAMS.beta.toFixed(2);
         bwInput.value = DEFAULT_PARAMS.bodyWeight;
-        assistInput.value = DEFAULT_PARAMS.assistCap;
         document.getElementById("valAlpha").textContent = DEFAULT_PARAMS.alpha.toFixed(2);
         document.getElementById("valBeta").textContent = DEFAULT_PARAMS.beta.toFixed(2);
         refreshAll();
