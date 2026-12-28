@@ -24,22 +24,24 @@
   --nav-h:66px;
   color-scheme:light;
 }
-/* dark colours match /graph */
+/* dark keeps the green palette; --soft-btn, --cur, --chip, --vol and --last* are set only here, light uses the fallbacks */
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-  --bg:#0b0f17; --surface:#111827; --surface2:#1f2937; --field:#161f33; --ink:#f1f5f9; --muted:#94a3b8; --line:#263144;
-  --accent:#4f46e5; --accent-ink:#ffffff; --accent-text:#a5b4fc; --accent-soft:rgba(129,140,248,.3); --soft:#1e2547; --soft-ink:#c7d2fe; --soft-line:#4f46e5; --area:rgba(129,140,248,.16);
-  --good:#34d399; --good-bg:#0f3a30; --tickink:#052e22; --done:#1e2547; --done-line:#2f8f70; --warn:#fbbf24; --warn-ink:#2a1a03; --danger:#fb7185; --danger-ink:#2a0a10;
-  --rest:#1e293b; --rest-ink:#ffffff; --rest-fill:#818cf8;
+  --bg:#0f1713; --surface:#18221d; --surface2:#233029; --field:#121b16; --ink:#e8f0ea; --muted:#9bb0a3; --line:#2b3a32;
+  --accent:#62c79a; --accent-ink:#0b1a13; --accent-text:#62c79a; --accent-soft:rgba(98,199,154,.25); --soft:#15382a; --soft-btn:#62c79a; --soft-ink:#0b1a13; --soft-line:#2b3a32; --area:rgba(98,199,154,.16);
+  --good:#4fd69a; --good-bg:#15382a; --tickink:#0b2a1c; --done:#15382a; --done-line:#4fd69a; --warn:#f0b24f; --warn-ink:#2a1a03; --danger:#ff7c88; --danger-ink:#2a0a10;
+  --rest:#62c79a; --rest-ink:#0b1a13; --rest-fill:#0b1a13;
+  --cur:#121b16; --chip:#18221d; --vol:#e8f0ea; --last:#f0b24f; --last-line:#62c79a;
   --shadow:0 8px 24px rgba(0,0,0,.25);
   color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0b0f17; --surface:#111827; --surface2:#1f2937; --field:#161f33; --ink:#f1f5f9; --muted:#94a3b8; --line:#263144;
-  --accent:#4f46e5; --accent-ink:#ffffff; --accent-text:#a5b4fc; --accent-soft:rgba(129,140,248,.3); --soft:#1e2547; --soft-ink:#c7d2fe; --soft-line:#4f46e5; --area:rgba(129,140,248,.16);
-  --good:#34d399; --good-bg:#0f3a30; --tickink:#052e22; --done:#1e2547; --done-line:#2f8f70; --warn:#fbbf24; --warn-ink:#2a1a03; --danger:#fb7185; --danger-ink:#2a0a10;
-  --rest:#1e293b; --rest-ink:#ffffff; --rest-fill:#818cf8;
+  --bg:#0f1713; --surface:#18221d; --surface2:#233029; --field:#121b16; --ink:#e8f0ea; --muted:#9bb0a3; --line:#2b3a32;
+  --accent:#62c79a; --accent-ink:#0b1a13; --accent-text:#62c79a; --accent-soft:rgba(98,199,154,.25); --soft:#15382a; --soft-btn:#62c79a; --soft-ink:#0b1a13; --soft-line:#2b3a32; --area:rgba(98,199,154,.16);
+  --good:#4fd69a; --good-bg:#15382a; --tickink:#0b2a1c; --done:#15382a; --done-line:#4fd69a; --warn:#f0b24f; --warn-ink:#2a1a03; --danger:#ff7c88; --danger-ink:#2a0a10;
+  --rest:#62c79a; --rest-ink:#0b1a13; --rest-fill:#0b1a13;
+  --cur:#121b16; --chip:#18221d; --vol:#e8f0ea; --last:#f0b24f; --last-line:#62c79a;
   --shadow:0 8px 24px rgba(0,0,0,.25);
   color-scheme:dark;
 }
@@ -58,17 +60,15 @@ h1{font:700 22px/1.05 var(--f-display);letter-spacing:-.02em;margin:0}
 h2{font:700 19px/1.15 var(--f-display);letter-spacing:-.01em;margin:0;text-wrap:balance}
 p{margin:0}
 .muted{color:var(--muted)}
-.label{font:600 12px var(--f-body);color:var(--muted)}
-.label::first-letter{text-transform:uppercase}
+.label{font:600 12px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .label.today{color:var(--accent-text)}
 .sync{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;text-align:right}
 .sync i{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
-.sync.live i{background:var(--good);box-shadow:0 0 0 4px var(--good-bg)}
+.sync.live i{background:var(--good);box-shadow:0 0 0 4px var(--good-bg);margin-right:3px}
 .sync.warn i{background:var(--warn)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--rc);box-shadow:var(--shadow);padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .row{display:flex;align-items:center;gap:10px;min-width:0}
 .card.now{border-color:var(--soft-line)}
-.exdot{width:12px;height:12px;border-radius:50%;flex:none}
 .row.gap{gap:8px;flex-wrap:wrap}
 .grow{flex:1;min-width:0}
 .hint{font-size:13px;color:var(--muted);margin-top:4px}
@@ -76,7 +76,7 @@ p{margin:0}
 
 .btn{min-height:44px;padding:0 16px;border-radius:var(--rs);border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 15px var(--f-body);cursor:pointer}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.btn.soft{background:var(--soft);border-color:transparent;color:var(--soft-ink)}
+.btn.soft{background:var(--soft-btn,var(--soft));border-color:transparent;color:var(--soft-ink)}
 .btn.danger{color:var(--danger);border-color:var(--danger)}
 .btn.ghost{background:transparent}
 .btn.sm{min-height:38px;padding:0 13px;font-size:14px}
@@ -91,14 +91,14 @@ p{margin:0}
 
 .sets{display:flex;flex-direction:column;gap:8px}
 .sh,.srow{display:grid;grid-template-columns:26px 1fr 1fr 46px;gap:8px;align-items:center}
-.sh{font:600 12px var(--f-body);color:var(--muted);text-align:center}
+.sh{font:600 12px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center}
 .sn{font:700 16px var(--f-display);color:var(--muted);text-align:center}
 .num{width:100%;min-width:0;min-height:46px;border-radius:var(--rs);border:1px solid var(--line);background:var(--field);color:var(--ink);font:700 20px var(--f-display);text-align:center;font-variant-numeric:tabular-nums}
 .chk{width:46px;height:46px;border-radius:var(--rs);border:1px solid var(--line);background:var(--surface);color:var(--muted);display:grid;place-items:center;cursor:pointer;padding:0}
 .chk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .srow.done .num{background:var(--done);border-color:var(--done-line)}
 .srow.done .chk{background:var(--good);border-color:var(--good);color:var(--tickink)}
-.srow.cur .num{background:var(--surface);border-color:var(--accent-text);box-shadow:0 0 0 3px var(--accent-soft)}
+.srow.cur .num{background:var(--cur,var(--surface));border-color:var(--accent-text);box-shadow:0 0 0 3px var(--accent-soft)}
 
 .icon.mv{width:34px;height:34px;display:grid;place-items:center;padding:0}
 .icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -110,13 +110,13 @@ p{margin:0}
 .tick.skip{background:var(--surface2);color:var(--muted)}
 
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:38px;padding:0 14px;border-radius:var(--rs);border:1px solid var(--line);background:var(--field);color:var(--ink);font:600 14px var(--f-body);cursor:pointer}
+.chip{min-height:38px;padding:0 14px;border-radius:var(--rs);border:1px solid var(--line);background:var(--chip,var(--field));color:var(--ink);font:600 14px var(--f-body);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .stats div{display:flex;flex-direction:column;gap:6px;background:var(--field);border:1px solid var(--line);border-radius:var(--rs);padding:14px}
 .stats b{font:700 clamp(22px,7.4vw,32px)/1 var(--f-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.stats div+div b{color:var(--good)}
+.stats div+div b{color:var(--vol,var(--good))}
 .stats span{font-size:13px;color:var(--muted)}
 
 .hhead{all:unset;display:flex;align-items:center;gap:10px;width:100%;cursor:pointer;box-sizing:border-box}
@@ -137,7 +137,7 @@ svg.chart{width:100%;height:auto;display:block}
 .chart .area{fill:var(--area)}
 .chart .line{fill:none;stroke:var(--accent-text);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
 .chart .dot{fill:var(--accent-text)}
-.chart .dotlast{fill:var(--good);stroke:var(--surface);stroke-width:2.5}
+.chart .dotlast{fill:var(--last,var(--good));stroke:var(--last-line,var(--surface));stroke-width:2.5}
 .chart .dotlbl{fill:var(--ink);font:600 13px var(--f-body)}
 
 nav#nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:0 max(8px,env(safe-area-inset-left,0px)) env(safe-area-inset-bottom,0px) max(8px,env(safe-area-inset-right,0px));z-index:20}
@@ -171,8 +171,8 @@ nav#nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-
 .rest-in .btn{background:color-mix(in srgb,var(--rink) 18%,transparent);border-color:transparent;color:var(--rink)}
 .rest-in .btn.primary{background:var(--rink);border-color:var(--rink);color:var(--rbg)}
 .rtime{font:700 34px/1 var(--f-display);font-variant-numeric:tabular-nums;color:var(--rink)}
-.rbar{height:14px;border-radius:7px;background:color-mix(in srgb,var(--rink) 24%,transparent);overflow:hidden}
-.rbar i{display:block;height:100%;width:0;background:var(--rfill);border-radius:7px}
+.rbar{height:16px;border-radius:8px;background:color-mix(in srgb,var(--rink) 30%,transparent);overflow:hidden;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--rink) 55%,transparent)}
+.rbar i{display:block;height:100%;width:0;background:var(--rfill);border-radius:8px}
 
 #toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 12px);max-width:min(92vw,520px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:var(--rs);font:500 15px var(--f-body);z-index:30;text-align:center}
 @media (prefers-reduced-motion:reduce){.hhead .caret{transition:none}}
@@ -180,7 +180,8 @@ nav#nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-
 .card.ex{padding:10px 12px;gap:8px}
 .card.closed.ex{padding:8px 12px}
 .ex h2{font-size:17px}
-.ex .icon{border-color:transparent}
+.ex .icon{color:var(--ink)}
+.ex .row{gap:6px}
 .card.closed.ex h2{font-size:16px}
 .ex .hint{font-size:12px;margin-top:2px}
 .ex .sh,.ex .srow{grid-template-columns:22px 1fr 1fr 40px;gap:6px}
@@ -189,7 +190,7 @@ nav#nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-
 .ex .chk{width:40px;height:40px}
 .ex .chk svg{width:19px;height:19px}
 .ex .icon,.ex .icon.mv{width:30px;height:30px}
-.ex .icon svg{width:16px;height:16px}
+.ex .icon svg{width:17px;height:17px}
 .ex .sn{font-size:15px}
 .card.closed.ex .tick{width:24px;height:24px}
 .card.closed.ex .tick svg{width:14px;height:14px}
@@ -211,8 +212,8 @@ nav#nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-
 .lvbar.mini{width:96px;flex:none}
 .lvbar.mini i{height:6px;border-radius:3px}
 .lvcols{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center}
-.lvcols div{display:flex;flex-direction:column;gap:1px;padding:5px 0;border-radius:8px;color:var(--muted);font:600 11px var(--f-body)}
-.lvcols div span{font:700 16px/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.lvcols div{display:flex;flex-direction:column;gap:1px;padding:5px 0;border-radius:8px;color:var(--muted);font:600 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase}
+.lvcols div span{font:700 16px/1.1 var(--f-display);letter-spacing:0;font-variant-numeric:tabular-nums}
 .lvcols .on{color:var(--ink)}
 .lvcols .cur{background:var(--soft);color:var(--accent-text)}
 .lvgap{font:500 15px var(--f-body);color:var(--muted)}
@@ -264,16 +265,12 @@ const ICON={
   prog:'<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/>',
   sw:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 2.5h5M12 2.5V6"/>'
 };
-/* one fixed colour per exercise name / template position, mid tones that work on both themes */
-const DOTS=['#4f46e5','#0284c7','#059669','#d97706','#db2777','#7c3aed','#0d9488','#ea580c'];
-const dot=i=>`<span class="exdot" style="background:${DOTS[i%DOTS.length]}"></span>`;
-const exDot=name=>dot([...key(name)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,0));
-const tplDot=t=>dot(state.templates.indexOf(t));
 const TABS=[['train','Trening'],['tpl','Šabloni'],['hist','Istorija'],['prog','Napredak'],['sw','Štoperica']];
 const CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const CARET='<svg class="caret" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 
 const UP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
+const CROSS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
 const DOWN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 
 /* ---------- state ---------- */
@@ -649,7 +646,7 @@ function viewIdle(){
     const today=new Date().getDay();
     const ts=[...state.templates].sort((a,b)=>(b.day===today)-(a.day===today));
     const has=ts[0].day===today;
-    h+=`<div class="label">Tvoji šabloni</div>`+ts.map(t=>`<section class="card${t.day===today?' now':''}"><div class="row">${tplDot(t)}<div class="grow">${t.day===today?'<div class="label today">Danas na planu</div>':''}<h2>${esc(t.name)}</h2><div class="hint">${t.exercises.length} ${t.exercises.length===1?'vežba':'vežbi'}</div></div><button class="btn ${!has||t.day===today?'primary':'soft'} sm" data-do="start-tpl" data-id="${t.id}">Počni</button></div></section>`).join('');
+    h+=`<div class="label">Tvoji šabloni</div>`+ts.map(t=>`<section class="card${t.day===today?' now':''}"><div class="row"><div class="grow">${t.day===today?'<div class="label today">Danas na planu</div>':''}<h2>${esc(t.name)}</h2><div class="hint">${t.exercises.length} ${t.exercises.length===1?'vežba':'vežbi'}</div></div><button class="btn ${!has||t.day===today?'primary':'soft'} sm" data-do="start-tpl" data-id="${t.id}">Počni</button></div></section>`).join('');
   }else{
     h+=`<div class="label">Gotovi planovi za početak</div>`+STARTERS.map((t,i)=>`<section class="card"><div class="row"><div class="grow"><h2>${esc(t.name)}</h2><div class="hint">${esc(t.exercises.map(e=>e.name).join(' · '))}</div></div><button class="btn primary sm" data-do="start-starter" data-i="${i}">Počni</button></div></section>`).join('');
   }
@@ -669,8 +666,8 @@ function viewActive(){
       h+=`<section class="card closed ex"><button class="hhead" data-do="open-ex" data-ei="${ei}" aria-expanded="false"><span class="tick${dn.length?'':' skip'}">${dn.length?CHECK:'–'}</span><div class="grow"><h2>${esc(e.name)}</h2><div class="hint">${dn.length?`${dn.length}/${e.sets.length} serije · ${esc(isBw(e.name)?dn.map(s=>s.reps).join(' · ')+' pon.':dn.map(s=>fmt(num(s.kg))+'×'+s.reps).join(' · '))}`:'Preskočeno'}</div></div>${CARET}</button></section>`;
       return;
     }
-    h+=`<section class="card ex"><div class="row">${exDot(e.name)}<div class="grow"><h2>${esc(e.name)}</h2><div class="hint">${esc(hint)}</div></div>
-    <button class="icon mv" data-do="mv-ex" data-ei="${ei}" data-d="-1" aria-label="Pomeri gore"${ei===0?' disabled':''}>${UP}</button><button class="icon mv" data-do="mv-ex" data-ei="${ei}" data-d="1" aria-label="Pomeri dole"${ei===a.exercises.length-1?' disabled':''}>${DOWN}</button><button class="icon" data-do="close-ex" data-ei="${ei}" aria-label="Zatvori vežbu">×</button></div>
+    h+=`<section class="card ex"><div class="row"><div class="grow"><h2>${esc(e.name)}</h2><div class="hint">${esc(hint)}</div></div>
+    <button class="icon mv" data-do="mv-ex" data-ei="${ei}" data-d="-1" aria-label="Pomeri gore"${ei===0?' disabled':''}>${UP}</button><button class="icon mv" data-do="mv-ex" data-ei="${ei}" data-d="1" aria-label="Pomeri dole"${ei===a.exercises.length-1?' disabled':''}>${DOWN}</button><button class="icon mv" data-do="close-ex" data-ei="${ei}" aria-label="Zatvori vežbu">${CROSS}</button></div>
     <div class="sets"><div class="sh"><span>#</span><span>kg</span><span>pon.</span><span></span></div>
     ${e.sets.map((s,si)=>`<div class="srow${s.done?' done':''}${si===cur?' cur':''}"><span class="sn">${si+1}</span>
       <input class="num" inputmode="decimal" autocomplete="off" placeholder="0" data-f="kg" data-ei="${ei}" data-si="${si}" value="${esc(s.kg)}" aria-label="Kilaža, serija ${si+1}">
@@ -694,7 +691,7 @@ function viewTpl(){
     h+=`<p class="muted">Šablon je spisak vežbi koji pokrećeš jednim dodirom. Dodaj neki od gotovih i prilagodi ga.</p>`;
     h+=STARTERS.map((t,i)=>`<section class="card"><div class="row"><div class="grow"><h2>${esc(t.name)}</h2><div class="hint">${esc(tplSum(t))}</div></div><button class="btn sm" data-do="add-starter" data-i="${i}">Dodaj</button></div></section>`).join('');
   }else{
-    h+=state.templates.map(t=>`<section class="card"><div class="row">${tplDot(t)}<h2 class="grow">${esc(t.name)}</h2><span class="muted">${t.exercises.length} ${t.exercises.length===1?'vežba':'vežbi'}</span></div>
+    h+=state.templates.map(t=>`<section class="card"><div class="row"><h2 class="grow">${esc(t.name)}</h2><span class="muted">${t.exercises.length} ${t.exercises.length===1?'vežba':'vežbi'}</span></div>
     <p class="exsum">${esc(tplSum(t))}</p>
     <div class="row gap"><button class="btn primary sm" data-do="start-tpl" data-id="${t.id}">Počni</button><button class="btn sm" data-do="tpl-edit" data-id="${t.id}">Izmeni</button></div></section>`).join('');
   }
