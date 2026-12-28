@@ -2,6 +2,11 @@
 
 Stare verzije (1 do 16) nisu sačuvane kao posebni commitovi; ovo je pregled onoga što je ušlo u aplikaciju do sada.
 
+## Verzija 32
+- Tamna tema ponovo koristi stare zelene boje; svetla ostaje indigo
+- U obe teme: male oznake su opet velikim slovima, vraćena je stara traka tajmera za pauzu, a obojene tačke uz šablone i vežbe su uklonjene
+- Strelice i × na karticama vežbi u aktivnom treningu su vidljiviji: jača boja, nešto veće ikonice i tanak okvir
+
 ## Verzija 31
 - Novi izgled u stilu `/graph`: indigo umesto zelene, svetla indigo pozadina, bele kartice sa blagom senkom, font Inter
 - Tamna tema koristi iste boje kao `/graph`; tema i dalje prati podešavanje telefona
