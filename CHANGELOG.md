@@ -2,6 +2,9 @@
 
 Stare verzije (1 do 16) nisu sačuvane kao posebni commitovi; ovo je pregled onoga što je ušlo u aplikaciju do sada.
 
+## Verzija 30
+- Grafikon `/graph`: „Dips telesna kg“ i „Max asistencija kg“ su spojeni u jedno polje „Telesna težina (kg)“ (podrazumevano 91), koje važi za Dips i Assisted Pull Up
+
 ## Verzija 29
 - Grafikon `/graph` se otvara sa vežbama poslednjeg treninga i prikazom „% rasta od 1. izvođenja“
 - Telesna težina za Dips i maksimalna asistencija za Assisted Pull Up su podrazumevano 91 kg
