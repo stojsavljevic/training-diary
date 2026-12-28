@@ -3,9 +3,13 @@
   "private": true,
   "scripts": {
     "dev": "wrangler dev --local",
-    "check": "wrangler deploy --dry-run"
+    "check": "wrangler deploy --dry-run",
+    "vendor": "mkdir -p graph/vendor && cp node_modules/chart.js/dist/chart.umd.js node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2 node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2 graph/vendor/ && cp node_modules/@fontsource-variable/inter/LICENSE graph/vendor/inter-LICENSE.txt && tailwindcss -c graph/tailwind.config.js -i graph/tailwind.css -o graph/vendor/tailwind.css --minify"
   },
   "devDependencies": {
+    "@fontsource-variable/inter": "6.0.1",
+    "chart.js": "4.4.3",
+    "tailwindcss": "3.4.19",
     "wrangler": "4.156.1"
   }
 }

@@ -6,7 +6,7 @@
   "workers_dev": true,
   "preview_urls": true,
   "routes": [{ "pattern": "training.netwatchly.com", "custom_domain": true }],
-  // only index.html and _headers are published as static files (see .assetsignore)
+  // only index.html, _headers, graph/index.html and graph/vendor/ are published as static files (see .assetsignore)
   "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
   "d1_databases": [
     { "binding": "DB", "database_name": "training-diary", "database_id": "325099c9-d313-44c3-b03a-c7d575ec7e0d" }
